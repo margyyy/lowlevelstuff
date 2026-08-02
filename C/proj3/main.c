@@ -6,9 +6,6 @@
 #define SONGS 5
 int main(){
 
-    FILE *dataset = NULL;
-    dataset = fopen("dataset/Spotify-Data-Analysis/spotify.csv", "r");
-
     Track *tracks = serialize_tracks("dataset/Spotify-Data-Analysis/spotify.csv", SONGS);
     // print_tracks(tracks, SONGS);
 
@@ -17,6 +14,7 @@ int main(){
 
     sort_by_danceability_desc(tracks, SONGS);
     print_tracks(tracks, SONGS);
+
 
     return 0;
 }
