@@ -3,7 +3,6 @@
 
 #include "russianboy.h"
 #include<stdio.h>
-#include<stdlib.h>
 #define SONGS 5
 int main(){
 
