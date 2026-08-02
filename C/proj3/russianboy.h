@@ -44,10 +44,15 @@ typedef struct Track {
     char track_genre[MAX_GENRE];
 } Track;
 
+//Serialize-Tokenize functions
 Track *serialize_tracks(char *file, int num_tracks);
 void print_tracks(Track *tracks, int num_tracks);
 Track create_track(char *row);
 char *extract_one_token(char *row);
 void consume_one_token(char *row, FILE *dataset, char *toke);
+
+//Sort functions
+void sort_by_danceability_asc(Track *tracks, int num_tracks);
+void sort_by_danceability_desc(Track *tracks, int num_tracks);
 
 #endif

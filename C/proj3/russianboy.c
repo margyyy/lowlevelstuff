@@ -106,3 +106,37 @@ void print_tracks(Track *tracks, int num_tracks) {
         printf("Genre >> %s\n", t->track_genre);
     }
 }
+
+void swap_tracks(Track *xt, Track *yt){
+    Track temp = *xt;
+    *xt = *yt;
+    *yt = temp;
+}
+
+void sort_by_danceability_asc(Track *tracks, int num_tracks){
+    bool swapped;
+    for(int i = 0; i < num_tracks - 1; i++){
+        swapped = false;
+        for(int j = 0; j < num_tracks - i - 1; j++){
+            if(tracks[j].danceability > tracks[j + 1].danceability){
+                    swap_tracks(&tracks[j], &tracks[j + 1]);
+                    swapped = true;
+                }
+        }
+        if(swapped == false) break;
+    }
+}
+
+void sort_by_danceability_desc(Track *tracks, int num_tracks){
+    bool swapped;
+    for(int i = 0; i < num_tracks - 1; i++){
+        swapped = false;
+        for(int j = 0; j < num_tracks - i - 1; j++){
+            if(tracks[j].danceability < tracks[j + 1].danceability){
+                    swap_tracks(&tracks[j], &tracks[j + 1]);
+                    swapped = true;
+                }
+        }
+        if(swapped == false) break;
+    }
+}
